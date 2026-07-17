@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBBAUTOS | Import & Export Arica</title>
+    <style>
+        /* Variables de Diseño - Paleta Extraída del Logo de CBBAUTOS */
+        :root {
+            --primary-color: #0b1a62;    /* Azul Marino Oscuro */
+            --accent-color: #58b0e4;     /* Azul Celeste */
+            --light-bg: #f4f7f9;         
+            --dark-text: #1a2536;        
+            --white: #ffffff;
+            --whatsapp-color: #25D366;   /* Verde Oficial de WhatsApp */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(11, 26, 98, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            color: var(--primary-color);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 8px 15px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Sección Hero (Sin filtro, imagen natural) */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 65px;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+        }
+
+        .hero-logo {
+            width: 180px;
+            height: auto;
+            margin-bottom: 25px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Se añade sombra al texto para que no se pierda en el fondo natural de la foto */
+        .hero-content h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 35px;
+            font-weight: 500;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .btn-main {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(88, 176, 228, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-main:hover {
+            background-color: #3fa1da;
+            transform: translateY(-2px);
+        }
+
+        /* Sección General Container */
+        .container {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 34px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Sección Quiénes Somos */
+        .about-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(11, 26, 98, 0.05);
+            font-size: 18px;
+            color: #475569;
+            text-align: justify;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Sección WhatsApp (Contacto Directo) */
+        .quote-section {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .whatsapp-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.04);
+            padding: 50px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 16px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            margin-top: 20px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: #060e33;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo-container">
+                <img src="Captura de pantalla 2026-06-04 143421.png" alt="Logo CBBAUTOS" class="logo-img">
+                <div class="logo-text">CBB<span>AUTOS</span></div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Quiénes Somos</a></li>
+                <li><a href="#contacto">Cotizar por WhatsApp</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sección de Bienvenida (Hero) -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <img src="image.png">
+            <h1>Importación & Exportación</h1>
+            <p>Conectando el mercado automotriz de Estados Unidos con Arica, Bolivia, Chile y Perú de forma directa y garantizada.</p>
+            <a href="#contacto" class="btn-main">Cotizar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Sección Quiénes Somos -->
+    <section class="container" id="nosotros">
+        <h2 class="section-title">Quienes Somos?</h2>
+        <div class="about-content">
+            <p>En <strong>CBBAUTOS Import & Export</strong> somos una empresa con sólida experiencia dedicada a la importación y comercialización de vehículos, maquinaria y repuestos a nivel internacional. Operamos como el puente logístico perfecto entre Estados Unidos, los puertos de Chile y destinos en Bolivia y Perú.</p>
+            
+            <p>Nuestra historia comenzó con la visión de simplificar el complejo proceso aduanero y de tránsito internacional. Identificamos la necesidad de brindar a nuestros clientes un servicio transparente, seguro y altamente eficiente para que su inversión automotriz llegue a su destino en las mejores condiciones y sin contratiempos.</p>
+            
+            <p>Hoy en día, contamos con un equipo de profesionales altamente capacitados que te asesorarán en la compra en subastas, gestión de documentación, transporte terrestre y trámites de desaduanización. En CBBAUTOS, tu confianza es el motor que nos impulsa a seguir creciendo.</p>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto por WhatsApp -->
+    <section class="quote-section" id="contacto">
+        <div class="whatsapp-container">
+            <h2 class="section-title" style="color:white; margin-bottom: 20px;">¿Listo para hacer tu pedido?</h2>
+            <p style="color: #cbd5e1; font-size: 18px; margin-bottom: 30px;">
+                Evita los formularios complicados. Habla directamente con nosotros y recibe una atención inmediata, personalizada y clara. 
+            </p>
+            
+            <!-- Enlace directo con el número de teléfono -->
+            <a href="https://wa.link/ivdzz4" target="_blank" class="btn-whatsapp">
+  
+                <!-- Icono de WhatsApp en SVG (No necesitas descargar ninguna imagen extra para esto) -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.128.552 4.195 1.603 6.012L.15 23.85l5.962-1.564A11.966 11.966 0 0 0 12.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 21.984c-1.802 0-3.564-.485-5.111-1.403l-.367-.217-3.805.998.998-3.805-.217-.367A9.972 9.972 0 0 1 2.016 12.03c0-5.523 4.492-10.016 10.015-10.016 5.523 0 10.016 4.493 10.016 10.016s-4.493 10.015-10.016 10.015zm5.5-7.518c-.302-.15-1.782-.88-2.057-.98-.276-.1-.478-.15-.679.15-.201.302-.78 .98-.956 1.18-.176.202-.352.227-.654.076-1.583-.794-2.812-1.737-3.896-3.327-.176-.251-.019-.387.132-.538.136-.135.302-.352.453-.528.15-.176.202-.302.302-.503.1-.202.05-.378-.025-.528-.076-.15-.679-1.637-.931-2.24-.244-.59-.493-.51-.679-.52-.176-.01-.378-.01-.58-.01-.201 0-.528.076-.804.378-.276.302-1.056 1.032-1.056 2.516s1.08 2.918 1.23 3.12c.15.201 2.128 3.245 5.155 4.55.72.31 1.28.496 1.716.635.72.23 1.378.197 1.895.12.576-.086 1.782-.728 2.033-1.432.251-.704.251-1.307.176-1.432-.075-.125-.276-.2-.578-.35z"/>
+                </svg>
+                Contactar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer id="contacto-footer">
+        <p>&copy; 2026 CBBAUTOS - Import & Export Arica. Todos los derechos reservados.</p>
+        <p style="margin-top: 8px; font-size: 13px; color: #64748b;">Tránsitos e internaciones internacionales entre EE. UU., Chile, Bolivia y Perú.</p>
+    </footer>
+
+</body>
+</html>
